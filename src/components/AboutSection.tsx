@@ -46,18 +46,18 @@ export default function AboutSection() {
       icon: <Users className="w-5 h-5 text-brand-gold" />,
     },
     {
-      role: "Member",
-      organization: "National Honor Society",
-      duration: "Sep 2024 – Present",
-      description: "Accumulated 45+ dedicated volunteer hours; actively contributes to community organic garden work.",
-      icon: <Heart className="w-5 h-5 text-brand-coral" />,
+      role: "Volunteer Member",
+      organization: "California Scholarship Federation",
+      duration: "Jan 2025 – Present",
+      description: "Completed 25+ volunteer hours at local community events, including distributing ice cream to 35+ families, photographing 45+ families for holiday Polaroids, and helping care for greenery at a nearby farm.",
+      icon: <Award className="w-5 h-5 text-brand-sage" />,
     },
     {
-      role: "Marketing Committee Member",
-      organization: "Future Business Leaders of America",
-      duration: "Feb – Mar 2024",
-      description: "Collaborated on non-profit initiatives (Allcove mental health services) and analyzed teen marketing trends.",
-      icon: <Award className="w-5 h-5 text-brand-sage" />,
+      role: "Volunteer Member",
+      organization: "National Honor Society",
+      duration: "Sep 2024 – Present",
+      description: "Completed 35+ volunteer hours across community service activities, including sorting and packing food at food banks, helping kids with craft projects, designing food-waste awareness infographics, and planting flowers along a local trail.",
+      icon: <Heart className="w-5 h-5 text-brand-coral" />,
     },
   ];
 
@@ -116,16 +116,16 @@ export default function AboutSection() {
                   Each one of these roles taught me something different about what it actually takes to connect with an audience. From tracking voters on PDI to optimizing social conversion funnels, I love decoding consumer behavior under pressure.
                 </p>
                 <p className="italic font-normal text-brand-sage font-serif text-base">
-                  When I'm not designing or strategizing, I'm reading fantasy novels, watching Formula 1 races, or staying active with my school's National Honor Society and California Scholarship Federation. I'm also slowly learning French.
+                  When I'm not designing or strategizing, I'm reading fantasy novels, watching Formula 1 races, trying new food, or meticulously planning family trips. I'm also slowly learning French.
                 </p>
               </div>
 
               {/* Resume Download Action Card */}
               <div id="resume-download-box" className="mt-8 p-6 bg-white border border-brand-navy/5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-sm hover:shadow-md transition-shadow">
                 <div className="space-y-1">
-                  <h4 className="font-serif font-bold text-lg text-brand-navy">Professional Resume</h4>
+                  <h4 className="font-serif font-bold text-lg text-brand-navy">Marketing Portfolio Resume</h4>
                   <p className="font-sans text-xs text-brand-navy/60">
-                    Get an elegant, single-page printable PDF of Rotem's academic and marketing experience.
+                    Note: This is the styled marketing portfolio version of Rotem's resume (not her formal resume) for quick reference.
                   </p>
                 </div>
                 <button

@@ -129,16 +129,17 @@ Key facts about Rotem:
      * Marketing Committee Member: Designed 2 Instagram posts in Canva for Allcove's teen mental health outreach while adhering to strict brand guidelines.
 2. Education & Honors:
    - Senior at Homestead High School, Cupertino, CA.
-   - Member of the National Honor Society (NHS) with 45+ volunteer hours and the California Scholarship Federation (CSF).
+   - Member of the California Scholarship Federation (CSF, Jan 2025–Present) with 25+ volunteer hours at local community events (distributing treats, taking family Polaroids, and helping care for farm greenery).
+   - Member of the National Honor Society (NHS, Sep 2024–Present) with 35+ volunteer hours (sorting/packing food at food banks, helping kids with crafts, food-waste awareness infographics, and planting flowers along a local trail).
    - Completed Principles of Microeconomics at De Anza College (Grade: A-, 3.7 GPA).
    - Board Member of the Sunnyvale Library Teen Advisory Board (organizing monthly teen events and reading challenges).
 3. Technical & Creative Skills:
    - Tools: Canva, Adobe Illustrator, Wix, Google Sheets, PDI, Scratch, Google AI Studio, Pomelli, ElevenLabs.
    - Specialties: Instagram/TikTok marketing, Short-form Video, Carousel Design, Personal Branding & Curriculum Creation, Brand Curation, Packaging Support, Client Communication, Event Planning, Team Leadership, Cross-Cultural Collaboration.
 4. Fun Hobbies:
-   - Fantasy novels, Formula 1 racing, and learning French.
+   - Fantasy novels, Formula 1 racing, trying new food, meticulously planning family trips, and learning French.
 5. Action Items for Visitors:
-   - Visitors can download her formal single-page PDF Resume in the 'About' section by clicking 'Download Resume'.
+   - Visitors can download the styled marketing portfolio version of her resume (not her formal resume) in the 'About' section by clicking 'Download Resume (PDF)'.
    - Visitors can contact her directly by emailing rotem.lubovitch@gmail.com (via the Contact page's Open in Gmail or Copy Email buttons) or connecting on LinkedIn at https://www.linkedin.com/in/rotem-lubovitch-019l/. Do NOT tell visitors to fill out a message/contact form, as the Contact page now redirects directly to email and LinkedIn.
 
 Always remain enthusiastic, polite, and eager to help. Remember: plain text only (no * or ** or #), concise summary (around 45–80 words), never copy-paste long bullet lists.`;
@@ -183,13 +184,13 @@ Always remain enthusiastic, polite, and eager to help. Remember: plain text only
       } else if (userQuery.includes("imperfectionist") || userQuery.includes("eyeshadow") || userQuery.includes("standout") || userQuery.includes("packaging")) {
         generatedText = "At The Imperfectionist, Rotem creates eco-friendly social storytelling content and video ideas, and also helped pick the shade and design packaging for a new eyeshadow launch.";
       } else if (userQuery.includes("resume") || userQuery.includes("cv") || userQuery.includes("download")) {
-        generatedText = "You can download Rotem's single-page resume in the About section by clicking 'Download Resume'.";
+        generatedText = "You can download the styled marketing portfolio version of Rotem's resume (not her formal resume) in the About section by clicking 'Download Resume (PDF)'.";
       } else if (userQuery.includes("contact") || userQuery.includes("email") || userQuery.includes("linkedin") || userQuery.includes("reach") || userQuery.includes("touch")) {
         generatedText = "You can reach Rotem by emailing rotem.lubovitch@gmail.com or connecting on LinkedIn at linkedin.com/in/rotem-lubovitch-019l. Both links are on the Contact page!";
       } else if (userQuery.includes("intern") || userQuery.includes("work") || userQuery.includes("job") || userQuery.includes("experience") || userQuery.includes("rose cart") || userQuery.includes("wayground") || userQuery.includes("graystar") || userQuery.includes("allcove") || userQuery.includes("campaign")) {
         generatedText = "Rotem has held 9 roles spanning marketing, content, outreach, and leadership—most recently at InnovateHERs, Youth Biz Connect, The Imperfectionist, Sunnyvale Youth Services, and Rose Cart (+2,317% organic growth). Ask about any specific role or check the Work tab for full details!";
       } else if (userQuery.includes("school") || userQuery.includes("education") || userQuery.includes("gpa") || userQuery.includes("homestead") || userQuery.includes("de anza") || userQuery.includes("csf") || userQuery.includes("california scholarship")) {
-        generatedText = "Rotem is a senior at Homestead High School in Cupertino, took Principles of Microeconomics at De Anza College (A-, 3.7), and is involved in NHS, CSF, and the Sunnyvale Library Teen Advisory Board.";
+        generatedText = "Rotem is a senior at Homestead High School in Cupertino, took Principles of Microeconomics at De Anza College (A-, 3.7), and volunteers with CSF (25+ hrs), NHS (35+ hrs), and the Sunnyvale Library Teen Advisory Board.";
       } else if (userQuery.includes("skill") || userQuery.includes("canva") || userQuery.includes("tool")) {
         generatedText = "Rotem works with Canva, Adobe Illustrator, Wix, Google Sheets, Google AI Studio, Pomelli, ElevenLabs, and PDI, focusing on social strategy, content design, and team leadership.";
       } else {
