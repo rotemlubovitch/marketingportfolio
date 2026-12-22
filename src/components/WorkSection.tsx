@@ -20,27 +20,41 @@ const designImages = [
   roseCartValentinesGrid
 ];
 
-export default function WorkSection() {
+type WorkTabId =
+  | "rose-cart"
+  | "imperfectionist"
+  | "innovatehers"
+  | "allcove"
+  | "wayground"
+  | "sunnyvale-youth-services"
+  | "youth-biz-connect"
+  | "graystar"
+  | "campaign";
+
+interface WorkSectionProps {
+  initialTab?: string;
+}
+
+export default function WorkSection({ initialTab }: WorkSectionProps) {
   const [selectedDesign, setSelectedDesign] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<"innovatehers" | "youth-biz-connect" | "sunnyvale-youth-services" | "rose-cart" | "imperfectionist" | "wayground" | "allcove" | "campaign" | "graystar">("innovatehers");
+  const [activeTab, setActiveTab] = useState<WorkTabId>((initialTab as WorkTabId) || "rose-cart");
   const [showFloatingBar, setShowFloatingBar] = useState(false);
+
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab as WorkTabId);
+    }
+  }, [initialTab]);
   const [activeImperfectionistSlide, setActiveImperfectionistSlide] = useState(0);
   const [activeAllcoveSlide, setActiveAllcoveSlide] = useState(0);
 
-  const tabs = [
+  const marketingTabs = [
     {
-      id: "innovatehers",
-      label: "InnovateHERs",
-      role: "Co-VP of Outreach",
-      date: "May 2026–Present",
-      icon: Megaphone,
-    },
-    {
-      id: "youth-biz-connect",
-      label: "Youth Biz Connect",
-      role: "Co-Program Director",
-      date: "May 2026–Present",
-      icon: Briefcase,
+      id: "rose-cart",
+      label: "Rose Cart",
+      role: "Digital Marketing Intern",
+      date: "Jan–Apr 2026",
+      icon: Flower,
     },
     {
       id: "imperfectionist",
@@ -50,6 +64,13 @@ export default function WorkSection() {
       icon: Sparkles,
     },
     {
+      id: "innovatehers",
+      label: "InnovateHERs",
+      role: "Co-VP of Outreach",
+      date: "May 2026–Present",
+      icon: Megaphone,
+    },
+    {
       id: "sunnyvale-youth-services",
       label: "Sunnyvale Youth Services",
       role: "AI Marketing Intern",
@@ -57,30 +78,9 @@ export default function WorkSection() {
       icon: Cpu,
     },
     {
-      id: "rose-cart",
-      label: "Rose Cart",
-      role: "Digital Marketing Intern",
-      date: "Jan–Apr 2026",
-      icon: Flower,
-    },
-    {
-      id: "graystar",
-      label: "Graystar Design",
-      role: "Aesthetic Intern",
-      date: "Dec 2024 & Oct 2025",
-      icon: Star,
-    },
-    {
-      id: "campaign",
-      label: "Political Campaign",
-      role: "Political Canvasser",
-      date: "Aug–Nov 2024",
-      icon: Award,
-    },
-    {
       id: "wayground",
       label: "Wayground",
-      role: "Promotional Intern",
+      role: "Promotional Student Ambassador",
       date: "Jun–Aug 2024",
       icon: Gamepad2,
     },
@@ -92,6 +92,32 @@ export default function WorkSection() {
       icon: Heart,
     },
   ];
+
+  const otherTabs = [
+    {
+      id: "youth-biz-connect",
+      label: "Youth Biz Connect",
+      role: "Leadership · Co-Program Director",
+      date: "May 2026–Present",
+      icon: Briefcase,
+    },
+    {
+      id: "graystar",
+      label: "Graystar Design",
+      role: "Event & Pop-Up Intern",
+      date: "Dec 2024 & Oct 2025",
+      icon: Star,
+    },
+    {
+      id: "campaign",
+      label: "Political Campaign",
+      role: "Political Canvasser",
+      date: "Aug–Nov 2024",
+      icon: Award,
+    },
+  ];
+
+  const tabs = [...marketingTabs, ...otherTabs];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -109,6 +135,50 @@ export default function WorkSection() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const renderTabButton = (tab: (typeof tabs)[number]) => {
+    const Icon = tab.icon;
+    const isActive = activeTab === tab.id;
+    return (
+      <button
+        key={tab.id}
+        id={`tab-${tab.id}`}
+        onClick={() => {
+          setActiveTab(tab.id as any);
+          const el = document.getElementById("work-header");
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }}
+        className={`text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
+          isActive
+            ? "bg-brand-navy border-brand-navy text-brand-cream shadow-md"
+            : "bg-white border-brand-navy/10 text-brand-navy hover:border-brand-coral/30 hover:bg-brand-navy/5"
+        }`}
+      >
+        <div className="flex items-start gap-3">
+          <div className={`p-2 rounded-xl transition-colors duration-300 shrink-0 ${
+            isActive ? "bg-brand-coral text-brand-cream" : "bg-brand-navy/5 text-brand-navy"
+          }`}>
+            <Icon className="w-4 h-4" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <h4 className="font-serif font-bold text-sm tracking-tight">
+              {tab.label}
+            </h4>
+            <p className={`font-sans text-[11px] mt-0.5 leading-tight ${
+              isActive ? "text-brand-cream/80" : "text-brand-navy/60"
+            }`}>
+              {tab.role}
+            </p>
+            <span className="font-mono text-[9px] mt-1.5 block uppercase tracking-wider font-semibold text-brand-sage leading-none">
+              {tab.date}
+            </span>
+          </div>
+        </div>
+      </button>
+    );
+  };
 
   return (
     <section id="work" className="w-full relative">
@@ -131,51 +201,23 @@ export default function WorkSection() {
 
       {/* STATIC SUB-TABS SELECTOR */}
       <div id="static-work-tabs" className="w-full bg-brand-cream border-b border-brand-navy/5 py-8 px-6 md:px-12">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  id={`tab-${tab.id}`}
-                  onClick={() => {
-                    setActiveTab(tab.id as any);
-                    const el = document.getElementById("work-header");
-                    if (el) {
-                      el.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }
-                  }}
-                  className={`text-left p-4 rounded-2xl border transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "bg-brand-navy border-brand-navy text-brand-cream shadow-md"
-                      : "bg-white border-brand-navy/10 text-brand-navy hover:border-brand-coral/30 hover:bg-brand-navy/5"
-                  }`}
-                >
-                  <div className="flex items-start gap-3">
-                    <div className={`p-2 rounded-xl transition-colors duration-300 shrink-0 ${
-                      isActive ? "bg-brand-coral text-brand-cream" : "bg-brand-navy/5 text-brand-navy"
-                    }`}>
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-serif font-bold text-sm tracking-tight">
-                        {tab.label}
-                      </h4>
-                      <p className={`font-sans text-[11px] mt-0.5 leading-tight ${
-                        isActive ? "text-brand-cream/80" : "text-brand-navy/60"
-                      }`}>
-                        {tab.role}
-                      </p>
-                      <span className="font-mono text-[9px] mt-1.5 block uppercase tracking-wider font-semibold text-brand-sage leading-none">
-                        {tab.date}
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+        <div className="max-w-7xl mx-auto space-y-6">
+          <div>
+            <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-sage block mb-3">
+              Marketing Work
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {marketingTabs.map(renderTabButton)}
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-brand-navy/5">
+            <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-navy/50 block mb-3">
+              Leadership &amp; Other Experience
+            </span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {otherTabs.map(renderTabButton)}
+            </div>
           </div>
         </div>
       </div>
@@ -189,7 +231,7 @@ export default function WorkSection() {
             <div className="lg:col-span-7">
               <AnimatedSection id="innovatehers-content" className="max-w-3xl">
                 <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
-                  InnovateHERs · May 2026 – Present
+                  InnovateHERs · May 2026 – Present · Remote
                 </span>
 
                 <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
@@ -243,9 +285,33 @@ export default function WorkSection() {
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-brand-sage font-bold mt-0.5">•</span>
-                          <span>Assisted the social media team with a color scheme recommendation for InnovateHER's Instagram as the account grew from 2,500 to 13,500 followers.</span>
+                          <span>Advised the team on the Instagram color scheme, which they adopted.</span>
                         </li>
                       </ul>
+                    </div>
+                  </div>
+
+                  {/* Side-by-side: Team Result vs. My Role */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div className="bg-brand-navy text-brand-cream p-5 rounded-2xl border border-brand-navy/10 shadow-sm">
+                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-sage block mb-1.5">
+                        Team Result
+                      </span>
+                      <p className="font-serif font-bold text-lg leading-snug text-brand-cream">
+                        2,500 → 13,500 Instagram followers
+                      </p>
+                      <p className="font-sans text-xs text-brand-cream/70 mt-1.5 font-light">
+                        Growth by the InnovateHERs social media team.
+                      </p>
+                    </div>
+
+                    <div className="bg-white text-brand-navy p-5 rounded-2xl border border-brand-navy/10 shadow-sm">
+                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-coral block mb-1.5">
+                        My Role
+                      </span>
+                      <p className="font-sans text-sm text-brand-navy/90 leading-relaxed font-medium">
+                        Advised the team on the Instagram color scheme, which they adopted.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -329,7 +395,7 @@ export default function WorkSection() {
             <div className="lg:col-span-7">
               <AnimatedSection id="youth-biz-connect-content" className="max-w-3xl">
                 <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
-                  Youth Biz Connect · May 2026 – Present
+                  Leadership Experience · Youth Biz Connect · May 2026 – Present · Remote
                 </span>
 
                 <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
@@ -340,37 +406,16 @@ export default function WorkSection() {
                   <div>
                     <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">The Context</h3>
                     <p className="font-light">
-                      Youth Biz Connect is a youth organization built to connect teens in the business field. Since joining in May 2026, I stepped into two consecutive leadership roles — growing from selecting and guiding an international social media team to directing programs and launching a brand-new department across the organization.
+                      Youth Biz Connect is a youth organization built to connect teens in the business field. This role is primarily people leadership and program operations — selecting interns, guiding online teams, and mentoring leads across departments.
                     </p>
                   </div>
 
-                  {/* Dual Roles Grid */}
+                  {/* Dual Roles Grid — Leading with Social Media Intern Co-Lead */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                    {/* Role 1: Co-Program Director */}
+                    {/* Role 1 (Marketing-relevant lead): Social Media Intern Co-Lead */}
                     <div className="bg-brand-cream/40 border border-brand-navy/5 p-6 rounded-2xl relative overflow-hidden">
                       <div className="absolute top-0 right-0 w-16 h-16 bg-brand-coral/5 rounded-full blur-xl pointer-events-none" />
                       <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-coral block mb-2">
-                        Sept. 2026 – Present
-                      </span>
-                      <h4 className="font-serif font-bold text-lg text-brand-navy mb-3">
-                        Co-Program Director
-                      </h4>
-                      <ul className="space-y-2.5 text-sm font-light">
-                        <li className="flex items-start gap-2">
-                          <span className="text-brand-coral font-bold mt-0.5">•</span>
-                          <span>Trained 5 intern leads to create tasks and manage a team of about 35 interns across 3 departments.</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <span className="text-brand-coral font-bold mt-0.5">•</span>
-                          <span>Created a finance department to give interns a wider variety of business subjects to work on.</span>
-                        </li>
-                      </ul>
-                    </div>
-
-                    {/* Role 2: Social Media Intern Co-Lead */}
-                    <div className="bg-brand-cream/40 border border-brand-navy/5 p-6 rounded-2xl relative overflow-hidden">
-                      <div className="absolute top-0 right-0 w-16 h-16 bg-brand-sage/5 rounded-full blur-xl pointer-events-none" />
-                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-sage block mb-2">
                         May – Sept. 2026
                       </span>
                       <h4 className="font-serif font-bold text-lg text-brand-navy mb-3">
@@ -378,12 +423,33 @@ export default function WorkSection() {
                       </h4>
                       <ul className="space-y-2.5 text-sm font-light">
                         <li className="flex items-start gap-2">
-                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span className="text-brand-coral font-bold mt-0.5">•</span>
                           <span>Selected 20 interns across the globe through a competitive written application process.</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span className="text-brand-coral font-bold mt-0.5">•</span>
                           <span>Created tasks for interns and guided them through online meetings and ongoing communication.</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* Role 2: Co-Program Director */}
+                    <div className="bg-brand-cream/40 border border-brand-navy/5 p-6 rounded-2xl relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-brand-sage/5 rounded-full blur-xl pointer-events-none" />
+                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-sage block mb-2">
+                        Sept. 2026 – Present
+                      </span>
+                      <h4 className="font-serif font-bold text-lg text-brand-navy mb-3">
+                        Co-Program Director
+                      </h4>
+                      <ul className="space-y-2.5 text-sm font-light">
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span>Trained 5 intern leads to create tasks and manage a team of about 35 interns across 3 departments.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span>Created a finance department to give interns a wider variety of business subjects to work on.</span>
                         </li>
                       </ul>
                     </div>
@@ -399,79 +465,86 @@ export default function WorkSection() {
               </AnimatedSection>
             </div>
 
-            {/* Right Column: Visual Overview Card */}
+            {/* Right Column: Runner-Up Certificate & Leadership Snapshot */}
             <div className="lg:col-span-5 flex justify-center">
-              <AnimatedSection id="youth-biz-connect-visuals" className="w-full max-w-md">
-                <div className="bg-brand-navy text-brand-cream border border-white/5 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+              <AnimatedSection id="youth-biz-connect-visuals" className="w-full max-w-md space-y-5">
+                {/* Runner-Up Best Lead Certificate */}
+                <div className="bg-brand-cream/60 border border-brand-navy/10 rounded-2xl p-4 shadow-lg">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-[9px] tracking-widest text-brand-coral uppercase font-bold">
+                      Recognition
+                    </span>
+                    <span className="font-mono text-[9px] tracking-wider text-brand-navy/60 uppercase">
+                      Runner Up · Best Lead
+                    </span>
+                  </div>
+                  <div className="rounded-xl overflow-hidden bg-white border border-brand-navy/10 shadow-sm">
+                    <img
+                      src="/assets/aistudio/YBC_Lead_certificate_9a3cbf62.png"
+                      alt="Youth Biz Connect Runner Up Best Lead Certificate presented to Rotem Lubovitch"
+                      className="w-full h-auto block object-contain"
+                    />
+                  </div>
+                  <p className="mt-2.5 text-[11px] font-sans text-brand-navy/70 text-center">
+                    Runner Up Best Lead certificate for the Youth Biz Connect internship program.
+                  </p>
+                </div>
+
+                {/* Co-Program Director Statistics Only */}
+                <div className="bg-brand-navy text-brand-cream border border-white/5 rounded-2xl p-4 shadow-md">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="font-mono text-[9px] tracking-widest text-brand-sage uppercase font-semibold">
+                      Co-Program Director Stats
+                    </span>
+                    <span className="font-mono text-[9px] tracking-wider text-brand-cream/55 uppercase">
+                      Sept. 2026 – Present
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5 text-center">
+                    <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                      <span className="font-serif text-2xl font-bold text-brand-gold">~35</span>
+                      <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/70 mt-0.5">Interns Overseen</p>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                      <span className="font-serif text-2xl font-bold text-brand-sage">3</span>
+                      <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/70 mt-0.5">Departments</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Compact Leadership Snapshot */}
+                <div className="bg-brand-navy text-brand-cream border border-white/5 rounded-2xl p-5 shadow-xl relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-brand-coral/10 rounded-full blur-2xl pointer-events-none" />
 
-                  <span className="font-mono text-[9px] tracking-widest text-brand-sage uppercase block mb-4 font-semibold">
-                    Program Structure & Growth
+                  <span className="font-mono text-[9px] tracking-widest text-brand-sage uppercase block mb-3.5 font-semibold">
+                    Leadership Snapshot
                   </span>
 
-                  <div className="space-y-4">
-                    {/* Block 1: Co-Program Director */}
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Layers className="w-4 h-4 text-brand-coral" />
-                        <h4 className="font-mono text-xs font-bold text-brand-coral uppercase">
-                          01 / Program Direction
+                  <div className="space-y-3">
+                    {/* Block 1: Social Media Intern Co-Lead */}
+                    <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <Globe className="w-3.5 h-3.5 text-brand-coral" />
+                        <h4 className="font-mono text-[11px] font-bold text-brand-coral uppercase">
+                          01 / Social Media Intern Co-Lead
                         </h4>
                       </div>
-                      <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
-                          <span>5 intern leads trained on task delegation</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
-                          <span>Team of ~35 interns across 3 departments</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
-                          <span>Launched new Finance Department</span>
-                        </div>
-                      </div>
+                      <p className="text-xs font-sans text-brand-cream/80 font-light">
+                        Reviewed written applications, selected 20 global interns, and guided them through online meetings.
+                      </p>
                     </div>
 
-                    {/* Block 2: Social Media Intern Co-Lead */}
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
-                      <div className="flex items-center gap-2 mb-2">
-                        <Globe className="w-4 h-4 text-brand-sage" />
-                        <h4 className="font-mono text-xs font-bold text-brand-sage uppercase">
-                          02 / Global Social Media Team
+                    {/* Block 2: Co-Program Director */}
+                    <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <Layers className="w-3.5 h-3.5 text-brand-sage" />
+                        <h4 className="font-mono text-[11px] font-bold text-brand-sage uppercase">
+                          02 / Co-Program Director
                         </h4>
                       </div>
-                      <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
-                          <span>Competitive written application review</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
-                          <span>20 international interns selected</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
-                          <span>Online meetings & ongoing mentorship</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Metrics Strip */}
-                    <div className="pt-2 grid grid-cols-3 gap-2 text-center">
-                      <div className="bg-white/5 border border-white/10 p-3 rounded-xl">
-                        <span className="font-serif text-xl font-bold text-brand-gold">~35</span>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Interns</p>
-                      </div>
-                      <div className="bg-white/5 border border-white/10 p-3 rounded-xl">
-                        <span className="font-serif text-xl font-bold text-brand-coral">5</span>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Leads Trained</p>
-                      </div>
-                      <div className="bg-white/5 border border-white/10 p-3 rounded-xl">
-                        <span className="font-serif text-xl font-bold text-brand-sage">3</span>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Departments</p>
-                      </div>
+                      <p className="text-xs font-sans text-brand-cream/80 font-light">
+                        Trained 5 intern leads across ~35 interns and 3 departments, and launched a new Finance Department.
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -539,7 +612,7 @@ export default function WorkSection() {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <AnimatedSection id="sunnyvale-youth-services-content" className="max-w-3xl">
                 <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
-                  Sunnyvale Youth Services · AI Marketing Intern · May – Jul 2026
+                  Sunnyvale Youth Services · AI Marketing Intern · May – Jul 2026 · Hybrid (Mostly In Person)
                 </span>
 
                 <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
@@ -582,6 +655,33 @@ export default function WorkSection() {
             </div>
 
           </div>
+
+          {/* Pomelli AI Tool Example Showcase */}
+          <AnimatedSection id="sunnyvale-pomelli-example" className="max-w-7xl mx-auto mt-16">
+            <div className="bg-white border border-brand-navy/10 rounded-3xl p-6 sm:p-8 md:p-10 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-5 flex justify-center">
+                <div className="w-full max-w-sm rounded-2xl overflow-hidden border border-brand-navy/10 shadow-md bg-brand-cream">
+                  <img
+                    src="/assets/aistudio/pomelli_creative_image_1_1_1222_98339725.png"
+                    alt="Behind the Vision creative graphic created with Pomelli during the Sunnyvale Youth Services internship"
+                    className="w-full h-auto block object-contain"
+                  />
+                </div>
+              </div>
+
+              <div className="md:col-span-7 space-y-4">
+                <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-sage block">
+                  Created With Pomelli
+                </span>
+                <h3 className="font-serif font-bold text-2xl md:text-3xl text-brand-navy tracking-tight leading-tight">
+                  Sample AI Marketing Creative
+                </h3>
+                <p className="font-sans text-sm md:text-base text-brand-navy/80 font-light leading-relaxed">
+                  An example graphic I created using Pomelli during my Sunnyvale Youth Services internship, bringing together real workshop photos into a cohesive social campaign visual titled &ldquo;Behind the Vision.&rdquo;
+                </p>
+              </div>
+            </div>
+          </AnimatedSection>
         </div>
       )}
 
@@ -610,10 +710,10 @@ export default function WorkSection() {
                     +2,317%
                   </div>
                   <h4 className="font-serif text-xl md:text-2xl text-brand-cream mb-2">
-                    Organic social media viewership growth
+                    Organic Instagram engagement growth
                   </h4>
                   <p className="font-sans text-sm text-brand-cream/70 leading-relaxed">
-                    No paid advertising or boosting. Purely driven by visual design overhauls and strategic, localized lifestyle positioning.
+                    Measured across the page&apos;s engagement (viewership, likes, comments, and interactions) after my posts were added to Instagram — with zero paid ads or boosting.
                   </p>
 
                   {/* Micro flower SVG decoration */}
@@ -641,12 +741,12 @@ export default function WorkSection() {
               <AnimatedSection id="rose-cart-content" className="max-w-3xl">
                 {/* Tag Label */}
                 <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
-                  FEATURED · Digital Marketing Intern · Jan–Apr 2026
+                  FEATURED · Digital Marketing Intern · Jan–Apr 2026 · Hybrid
                 </span>
                 
                 {/* Case Study Heading */}
                 <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
-                  Growing a flower shop's audience by 2,317% — without spending a dollar on ads.
+                  Growing a flower shop&apos;s Instagram engagement by 2,317% — without spending a dollar on ads.
                 </h2>
 
                 <div className="space-y-6 text-brand-navy/90 font-sans text-base leading-relaxed">
@@ -675,7 +775,7 @@ export default function WorkSection() {
                   <div className="pt-4 border-t border-brand-navy/5">
                     <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">The Result</h3>
                     <p className="font-light">
-                      Social media viewership grew by <span className="font-semibold text-brand-coral">2,317%</span>. This wasn't boosted content — it was purely organic, driven by better design and more intentional targeting.
+                      Overall Instagram page engagement (viewership, likes, comments, and interactions) grew by <span className="font-semibold text-brand-coral">2,317%</span> after my posts were added to the page. This wasn&apos;t boosted content — it was purely organic, driven by better design and more intentional targeting.
                     </p>
                   </div>
                 </div>
@@ -862,7 +962,7 @@ export default function WorkSection() {
             <AnimatedSection id="imperfectionist-content" className="max-w-3xl">
               {/* Tag Label */}
               <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-sage block mb-4">
-                Marketing Intern · StandOut Connect Program · Feb 2026 – Present
+                Marketing Intern · StandOut Connect Program · Feb 2026 – Present · Remote
               </span>
               
               {/* Case Study Heading */}
@@ -1080,18 +1180,18 @@ export default function WorkSection() {
             <div className="lg:col-span-7">
               <AnimatedSection id="graystar-content" className="max-w-3xl">
                 <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-sage block mb-4">
-                  Graystar Design · Dec 2024 & Oct 2025
+                  Other Experience · Graystar Design · Dec 2024 &amp; Oct 2025 · In Person
                 </span>
                 
                 <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
-                  Creating unforgettable brand experiences from pop-ups to scale events.
+                  Supporting brand events and pop-up shop guests.
                 </h2>
 
                 <div className="space-y-8 text-brand-navy/85 font-sans text-base leading-relaxed">
                   <div>
                     <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">The Context</h3>
                     <p className="font-light">
-                      Graystar Design is known for its exquisite aesthetic curation and premium brand events. Across two separate internships, I worked behind the scenes to bridge physical space with creative branding, learning first-hand how touchpoints, presentation, and seamless team operations build real customer affinity.
+                      Across two short internships with Graystar Design, I supported behind-the-scenes setup at a large launch party and helped shoppers at a holiday pop-up shop—learning how teamwork, presentation, and friendly customer care shape a brand experience in person.
                     </p>
                   </div>
 
@@ -1109,11 +1209,11 @@ export default function WorkSection() {
                       <ul className="space-y-2.5 text-sm font-light">
                         <li className="flex items-start gap-2">
                           <span className="text-brand-coral font-bold mt-0.5">•</span>
-                          <span>Assisted with the execution of a launch party with over 300+ attendees to raise core brand awareness.</span>
+                          <span>Helped set up 30 tables and platters for 300+ guests.</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-brand-coral font-bold mt-0.5">•</span>
-                          <span>Coordinated physical event setup, decorating 30 curated tables and organizing assorted presentation platters.</span>
+                          <span>Supported the team during the launch party to help keep everything running smoothly.</span>
                         </li>
                       </ul>
                     </div>
@@ -1130,89 +1230,88 @@ export default function WorkSection() {
                       <ul className="space-y-2.5 text-sm font-light">
                         <li className="flex items-start gap-2">
                           <span className="text-brand-sage font-bold mt-0.5">•</span>
-                          <span>Collaborated with a team of 6 members to design and maintain an inviting, high-converting retail environment.</span>
+                          <span>Helped customers choose products at a 6-person pop-up shop.</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <span className="text-brand-sage font-bold mt-0.5">•</span>
-                          <span>Assisted walk-in customers with tailored product selection, answering questions with detailed catalog insights.</span>
+                          <span>Answered shopper questions and shared product details alongside the team.</span>
                         </li>
                       </ul>
                     </div>
                   </div>
 
                   <div className="pt-6 border-t border-brand-navy/5">
-                    <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">Strategic Takeaway</h3>
+                    <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">Takeaway</h3>
                     <p className="font-light italic text-brand-navy/80">
-                      "Whether it is curating custom tablescapes or consulting pop-up retail shoppers, physical branding is an art of high-impact visual touchpoints. When spatial design matches a brand's narrative, engagement flows effortlessly."
+                      "Helping run live events and greet pop-up shoppers showed me how much care and teamwork goes into every small in-person detail that customers remember."
                     </p>
                   </div>
                 </div>
               </AnimatedSection>
             </div>
 
-            {/* Right Column: Visual Mockup */}
+            {/* Right Column: Visual Snapshot */}
             <div className="lg:col-span-5 flex justify-center">
               <AnimatedSection id="graystar-visuals" className="w-full max-w-md">
                 <div className="bg-brand-navy text-brand-cream border border-white/5 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-brand-coral/10 rounded-full blur-2xl pointer-events-none" />
                   
                   <span className="font-mono text-[9px] tracking-widest text-brand-sage uppercase block mb-4 font-semibold">
-                    Experiential Blueprint & Flow
+                    Event &amp; Pop-Up Support Summary
                   </span>
 
-                  {/* Aesthetic Visual representations */}
                   <div className="space-y-4">
-                    {/* Layout Design Checklist */}
+                    {/* Launch Party */}
                     <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
                       <h4 className="font-mono text-xs font-bold text-brand-coral uppercase mb-2">
-                        01 / Event Layout Design (300+ Guests)
+                        01 / Launch Party Support (300+ Guests)
                       </h4>
                       <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
-                          <span>30 Custom Curated Table arrangements</span>
+                          <span>Helped set up 30 tables</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
-                          <span>Assorted presentation platters placement</span>
+                          <span>Helped arrange and organize assorted platters</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
-                          <span>High-traffic flow optimization</span>
+                          <span>Assisted the team throughout the event</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Pop-up Customer Consult Flow */}
+                    {/* Pop-up Support */}
                     <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
                       <h4 className="font-mono text-xs font-bold text-brand-sage uppercase mb-2">
-                        02 / Pop-Up Customer Conversion
+                        02 / Pop-Up Shop Support (6-Person Team)
                       </h4>
                       <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
-                          <span>Greeting & spatial onboarding</span>
+                          <span>Welcomed walk-in guests</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
-                          <span>Aesthetic material & catalog storytelling</span>
+                          <span>Shared product details with shoppers</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
-                          <span>Frictionless product selection consulting</span>
+                          <span>Helped customers choose products</span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Brand Affinity Stats */}
+                    {/* Key Numbers */}
                     <div className="pt-2 flex justify-between items-center text-center">
                       <div className="bg-white/5 border border-white/10 p-3 rounded-xl flex-1 mr-2">
                         <span className="font-serif text-xl font-bold text-brand-gold">300+</span>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60">Attendees</p>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60">Guests</p>
                       </div>
                       <div className="bg-white/5 border border-white/10 p-3 rounded-xl flex-1 ml-2">
                         <span className="font-serif text-xl font-bold text-brand-sage">6-Person</span>
-                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60">Core Team</p>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60">Pop-Up Team</p>
                       </div>
                     </div>
                   </div>
@@ -1241,7 +1340,7 @@ export default function WorkSection() {
           <AnimatedSection id="wayground-content" className="w-full">
             {/* Tag Label */}
             <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-sage block mb-4">
-              Promotional Intern · Jun–Aug 2024
+              Wayground (previously Quizizz) · Promotional Student Ambassador · Jun–Aug 2024 · Remote
             </span>
             
             {/* Case Study Heading */}
@@ -1257,7 +1356,7 @@ export default function WorkSection() {
                     <h3 className="font-serif font-semibold text-xl text-brand-navy">Context</h3>
                   </div>
                   <p className="font-sans text-brand-navy/80 font-light leading-relaxed text-sm md:text-base">
-                    Wayground is a startup that makes learning feel like a game for students. When I joined as a promotional intern, they needed help understanding where they sat in the market and how to position themselves to stand out. I worked cross-functionally with teams based primarily in India.
+                    Wayground (previously known as Quizizz) is a startup that makes learning feel like a game for students. When I joined as a promotional student ambassador, they needed help understanding where they sat in the market and how to position themselves to stand out. I worked cross-functionally with teams based primarily in India.
                   </p>
                 </div>
 
@@ -1272,6 +1371,46 @@ export default function WorkSection() {
                 </div>
               </div>
 
+              {/* Sample Instagram Posts (Quizizz Rebrand Note) */}
+              <div className="pt-8 border-t border-brand-navy/5">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                  <div>
+                    <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-coral block mb-1">
+                      Sample Social Content
+                    </span>
+                    <h3 className="font-serif font-semibold text-xl text-brand-navy">
+                      Instagram Posts (Created Under Quizizz)
+                    </h3>
+                  </div>
+                  <p className="font-sans text-xs text-brand-navy/60 max-w-sm sm:text-right">
+                    Wayground was previously named <strong className="font-semibold text-brand-navy/80">Quizizz</strong>, which is why that brand name appears on these original posts.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  <figure className="bg-brand-cream/40 border border-brand-navy/10 rounded-2xl overflow-hidden shadow-sm">
+                    <img
+                      src="/assets/aistudio/Quizizz_Post_1_8df2b2c3.jpg"
+                      alt="Back to School Instagram post for Quizizz, now Wayground, highlighting student study features"
+                      className="w-full h-auto block object-cover"
+                    />
+                    <figcaption className="px-4 py-3 font-sans text-xs text-brand-navy/70">
+                      Back-to-school feature highlight post created for Quizizz (now Wayground).
+                    </figcaption>
+                  </figure>
+                  <figure className="bg-brand-cream/40 border border-brand-navy/10 rounded-2xl overflow-hidden shadow-sm">
+                    <img
+                      src="/assets/aistudio/Quizizz_Post_3__1__caa60cb8.jpg"
+                      alt="Chalkboard-style Back to School Instagram post for Quizizz, now Wayground"
+                      className="w-full h-auto block object-cover"
+                    />
+                    <figcaption className="px-4 py-3 font-sans text-xs text-brand-navy/70">
+                      Chalkboard-style Back-to-School awareness post created for Quizizz (now Wayground).
+                    </figcaption>
+                  </figure>
+                </div>
+              </div>
+
               <div className="pt-6 border-t border-brand-navy/5 bg-brand-cream/40 -mx-8 -mb-8 p-8 rounded-b-3xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                 <div className="md:col-span-4 flex items-center gap-3">
                   <div className="p-3 bg-brand-sage-light text-brand-sage rounded-2xl">
@@ -1279,7 +1418,7 @@ export default function WorkSection() {
                   </div>
                   <div>
                     <h4 className="font-serif font-semibold text-sm text-brand-navy">Global Team</h4>
-                    <p className="text-xs font-mono text-brand-navy/60 uppercase">Remote Internship</p>
+                    <p className="text-xs font-mono text-brand-navy/60 uppercase">Remote Ambassador</p>
                   </div>
                 </div>
                 
@@ -1445,7 +1584,7 @@ export default function WorkSection() {
             <AnimatedSection id="allcove-content" className="max-w-3xl">
               {/* Tag Label */}
               <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
-                Marketing Committee Member · Feb–Mar 2024
+                Marketing Committee Member · Feb–Mar 2024 · In Person
               </span>
               
               {/* Case Study Heading */}
@@ -1498,7 +1637,7 @@ export default function WorkSection() {
             <div className="text-center mb-12">
               {/* Tag Label */}
               <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-sage block mb-4">
-                Political Canvasser · Aug–Nov 2024
+                Other Experience · Political Canvasser · Aug–Nov 2024 · Hybrid (Mostly In Person)
               </span>
               
               {/* Case Study Heading */}

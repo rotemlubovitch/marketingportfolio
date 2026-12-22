@@ -210,7 +210,7 @@ export function generateResumePDF() {
     "Digital Marketing Intern",
     "Jan. - Apr. 2026"
   );
-  addBullet("Increased organic social media viewership by 2,317% without paid ads through Canva designs aligned to the target market.");
+  addBullet("Instagram page engagement (views, likes, comments) grew by 2,317% without paid ads after Canva posts went live.");
   addBullet("Reframed email campaigns and created short-form video content to engage diverse and younger audiences.");
   y += 1.2;
 
@@ -232,8 +232,8 @@ export function generateResumePDF() {
   y += 1.2;
 
   addExperienceHeader(
-    "Wayground",
-    "Promotional Intern",
+    "Wayground (previously Quizizz)",
+    "Promotional Student Ambassador",
     "Jun. - Aug. 2024"
   );
   addBullet("Researched market trends and presented a brand positioning and market-reach strategy deck in Canva.");

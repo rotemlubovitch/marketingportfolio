@@ -125,7 +125,7 @@ export default function AboutSection() {
                 <div className="space-y-1">
                   <h4 className="font-serif font-bold text-lg text-brand-navy">Marketing Portfolio Resume</h4>
                   <p className="font-sans text-xs text-brand-navy/60">
-                    Note: This is the styled marketing portfolio version of Rotem's resume (not her formal resume) for quick reference.
+                    Note: This is the styled marketing portfolio version of my resume (not my formal resume) for quick reference.
                   </p>
                 </div>
                 <button
@@ -225,7 +225,7 @@ export default function AboutSection() {
                       </span>
                     </div>
                     <p className="text-xs text-brand-navy/60 font-sans mt-4 font-light italic">
-                      * Rigorous collegiate level economics completed successfully at 16 years old.
+                      Rigorous collegiate level economics completed successfully at 16 years old.
                     </p>
                   </div>
                 </div>

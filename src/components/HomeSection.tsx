@@ -4,9 +4,10 @@ import AnimatedSection from "./AnimatedSection";
 
 interface HomeSectionProps {
   onScrollToSection: (sectionId: string) => void;
+  onSelectWorkProject?: (projectId: string) => void;
 }
 
-export default function HomeSection({ onScrollToSection }: HomeSectionProps) {
+export default function HomeSection({ onScrollToSection, onSelectWorkProject }: HomeSectionProps) {
   const latestProjects = [
     {
       id: "imperfectionist",
@@ -24,7 +25,7 @@ export default function HomeSection({ onScrollToSection }: HomeSectionProps) {
       colorClass: "bg-brand-navy text-brand-cream",
       company: "Rose Cart Florist",
       role: "Digital Marketing Intern",
-      tagline: "2,317% viewership increase. No paid ads.",
+      tagline: "+2,317% Instagram page engagement growth (views, likes, comments) after my posts went live. No paid ads.",
       icon: <TrendingUp className="w-5 h-5" />,
       isExternal: false,
     },
@@ -163,14 +164,14 @@ export default function HomeSection({ onScrollToSection }: HomeSectionProps) {
           <div id="stat-card-growth" className="flex flex-col items-center lg:items-start text-center lg:text-left">
             <Counter value="2,317%" id="stat-number-growth" />
             <span className="font-sans font-medium text-brand-cream text-base mt-2">
-              Social Media Growth
+              Instagram Engagement Growth
             </span>
           </div>
 
           <div id="stat-card-brands" className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <Counter value="4+" id="stat-number-brands" />
+            <Counter value="8+" id="stat-number-brands" />
             <span className="font-sans font-medium text-brand-cream text-base mt-2">
-              Brands Worked With
+              Brands &amp; Orgs Worked With
             </span>
           </div>
 
@@ -227,7 +228,10 @@ export default function HomeSection({ onScrollToSection }: HomeSectionProps) {
                   className: "group w-full flex flex-col bg-white rounded-2xl overflow-hidden border border-brand-navy/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer relative",
                 }
               : {
-                  onClick: () => onScrollToSection("work"),
+                  onClick: () =>
+                    onSelectWorkProject
+                      ? onSelectWorkProject(project.id)
+                      : onScrollToSection("work"),
                   id: `featured-card-${project.id}`,
                   className: "group w-full flex flex-col bg-white rounded-2xl overflow-hidden border border-brand-navy/5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 text-left cursor-pointer relative",
                 };

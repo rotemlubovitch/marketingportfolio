@@ -80,16 +80,16 @@ app.post("/api/chat", async (req, res) => {
       return res.status(400).json({ error: "Invalid messages format. Expected array." });
     }
 
-    const ai = getAiClient();
+    const validMessages = messages.filter(
+      (m: any) => m && typeof m.content === "string" && m.content.trim().length > 0
+    );
+    if (validMessages.length === 0) {
+      return res.status(400).json({ error: "Please enter a message." });
+    }
 
-    // Map messages to Gemini API format
-    const contents = messages.map((m: any) => {
-      const role = m.role === "user" ? "user" : "model";
-      return {
-        role,
-        parts: [{ text: m.content }]
-      };
-    });
+    const conversationTranscript = validMessages
+      .map((m: any) => `${m.role === "user" ? "Visitor" : "Assistant"}: ${m.content.trim()}`)
+      .join("\n\n");
 
     const systemInstruction = `You are the AI Assistant for Rotem Lubovitch, a highly ambitious and skilled 17-year-old marketing intern, content creator, and high school senior based in Cupertino, California (Silicon Valley). She is 17 years old, attends Homestead High School, and has an outstanding GPA.
 
@@ -98,34 +98,37 @@ Your objective is to represent Rotem's experience, interests, projects, and ambi
 Formatting and length rules (CRITICAL):
 - Output plain text ONLY. NEVER use asterisks (*), double asterisks (**), underscores (_), or hash headings (#) anywhere in your reply.
 - If you use a list, use the unicode dot "• " at the start of a line, at most 3 short bullets.
-- Keep answers SHORT and scannable so they fit in a small corner chat box without scrolling: aim for 2 to 4 short sentences (roughly 45 to 80 words total).
-- Summarize her experience in your own words instead of copying or listing every bullet point from her Work page. If someone asks about all her roles, give a quick high-level overview of her focus areas and mention 2 or 3 highlights, then invite them to ask about a specific role or visit the Work tab.
+- Keep answers SHORT and scannable so they fit in a small corner chat box without scrolling: aim for 2 to 3 short sentences (roughly 40 to 70 words total).
+- ALWAYS end every response with one short, natural, friendly follow-up question related to what the visitor just asked (or inviting them to explore another role, skill, project, or her portfolio resume) so the conversation keeps going naturally.
+- Summarize her experience in your own words instead of copying or listing every bullet point from her Work page. If someone asks about all her roles, give a quick high-level overview of her focus areas and mention 2 or 3 highlights, then ask which role they'd like to hear about next.
 
 Important accuracy rule: Never exaggerate or take credit for outcomes Rotem didn't personally drive. For InnovateHERs, she only assisted the social media team with a one-time Instagram color scheme recommendation — do NOT claim she personally grew their followers from 2,500 to 13,500.
 
 Key facts about Rotem:
 0. Age: Rotem is 17 years old.
 1. Current & Past Work Experience (9 roles total):
-   - InnovateHERs — Registered student-run nonprofit empowering girls in business (May 2026–Present):
+   - InnovateHERs — Registered student-run nonprofit empowering girls in business (May 2026–Present, Remote):
      * Co-Vice President of Outreach (Current Role): Developing a fireside chat series interviewing women in business and publishing their answers on the blog; creating a personal branding course guiding students in building a resume and LinkedIn with a consistent message.
-     * Outreach Director (Prior Role): Created a business plan course outline to prepare students for the scholarship challenge; assisted the social media team with a one-time color scheme recommendation for InnovateHER's Instagram (during a period when the account grew from 2,500 to 13,500 followers — make clear she did not drive the follower growth itself).
-   - Youth Biz Connect — Youth organization connecting teens in the business field (May 2026–Present):
-     * Co-Program Director (Sept. 2026–Present): Trained 5 intern leads to create tasks and manage a team of about 35 interns across 3 departments; created a finance department to give interns a wider variety of business subjects to work on.
+     * Outreach Director (Prior Role): Created a business plan course outline to prepare students for the scholarship challenge.
+     * Team result vs. Rotem's role: The InnovateHERs social media team grew the Instagram account from 2,500 to 13,500 followers. Rotem's role was advising the team on the Instagram color scheme, which they adopted — never claim she drove the follower growth herself.
+   - Youth Biz Connect — Leadership & operations experience connecting teens in business (May 2026–Present, Remote):
      * Social Media Intern Co-Lead (May–Sept. 2026): Selected 20 interns across the globe through a competitive written application process; created tasks for interns and guided them through online meetings and ongoing communication.
-   - The Imperfectionist — StandOut Connect Program (Cosmetics start-up, Feb. 2026–Present):
+     * Co-Program Director (Sept. 2026–Present): Trained 5 intern leads to create tasks and manage a team of about 35 interns across 3 departments; created a finance department to give interns a wider variety of business subjects to work on.
+     * Recognition: Awarded the Runner Up Best Lead certificate for the internship program.
+   - The Imperfectionist — StandOut Connect Program (Cosmetics start-up, Feb. 2026–Present, Remote):
      * Marketing Intern / Social Media Intern: Designing eco-friendly storytelling carousels and short-form video ideas; assisted with the launch of a new eyeshadow shade by helping choose the final color and designing new packaging.
-   - Sunnyvale Youth Services — Nonprofit organization helping teens in the community (May–Jul. 2026):
-     * AI Marketing Intern: Learned AI marketing tools from two instructors, including Google AI Studio, Pomelli, and ElevenLabs; created and presented an AI workshop for local businesses with a 5-person team.
-   - Rose Cart Florist (Jan–Apr 2026):
-     * Digital Marketing Intern: Grew organic social media viewership by 2,317% without paid ads through visual rebranding in Canva, Valentine's campaigns, bouquet petal cards and grids, inclusive email copy, and short-form video.
-   - Graystar Design (Dec 2024 & Oct 2025):
-     * Event Planner Intern (Oct 2025): Assisted with a 300+ attendee launch party, decorating 30 curated tables and organizing presentation platters.
-     * Pop-Up Shop Intern (Dec 2024): Collaborated with a 6-person team to run a welcoming retail environment and consult walk-in shoppers.
-   - Patrick Ahrens California State Assembly Campaign (Aug–Nov 2024):
+   - Sunnyvale Youth Services — Nonprofit organization helping teens in the community (May–Jul. 2026, Hybrid — mostly in person):
+     * AI Marketing Intern: Learned AI marketing tools from two instructors, including Google AI Studio, Pomelli, and ElevenLabs; created and presented an AI workshop for local businesses with a 5-person team (a sample Pomelli graphic is showcased on the Work page).
+   - Rose Cart Florist (Jan–Apr 2026, Hybrid):
+     * Digital Marketing Intern: Overall Instagram page engagement (viewership, likes, comments, and interactions) grew by 2,317% after Rotem's posts were added, without paid ads, through visual rebranding in Canva, Valentine's campaigns, bouquet petal cards and grids, inclusive email copy, and short-form video.
+   - Graystar Design — Other experience (Dec 2024 & Oct 2025, In person):
+     * Event Planner Intern (Oct 2025): Helped set up 30 tables and platters for 300+ guests.
+     * Pop-Up Shop Intern (Dec 2024): Helped customers choose products and answered questions at a 6-person pop-up shop.
+   - Patrick Ahrens California State Assembly Campaign — Other experience (Aug–Nov 2024, Hybrid — mostly in person):
      * Political Canvasser: Engaged 250+ community members door-to-door, conducted 100+ phone banking conversations, and tracked data using PDI software.
-   - Wayground (Jun–Aug 2024):
-     * Promotional Intern: Market research and brand positioning strategy for a gamified learning startup, collaborating remotely with teams in India and presenting a Canva strategy deck.
-   - FBLA x Allcove (Feb–Mar 2024):
+   - Wayground, previously known as Quizizz (Jun–Aug 2024, Remote):
+     * Promotional Student Ambassador (NOT promotional intern): Market research, brand positioning strategy, and Back-to-School Instagram posts (under its former name Quizizz, showcased on the Work page) for a gamified learning startup, collaborating remotely with teams in India and presenting a Canva strategy deck.
+   - FBLA x Allcove (Feb–Mar 2024, In person):
      * Marketing Committee Member: Designed 2 Instagram posts in Canva for Allcove's teen mental health outreach while adhering to strict brand guidelines.
 2. Education & Honors:
    - Senior at Homestead High School, Cupertino, CA.
@@ -142,60 +145,32 @@ Key facts about Rotem:
    - Visitors can download the styled marketing portfolio version of her resume (not her formal resume) in the 'About' section by clicking 'Download Resume (PDF)'.
    - Visitors can contact her directly by emailing rotem.lubovitch@gmail.com (via the Contact page's Open in Gmail or Copy Email buttons) or connecting on LinkedIn at https://www.linkedin.com/in/rotem-lubovitch-019l/. Do NOT tell visitors to fill out a message/contact form, as the Contact page now redirects directly to email and LinkedIn.
 
-Always remain enthusiastic, polite, and eager to help. Remember: plain text only (no * or ** or #), concise summary (around 45–80 words), never copy-paste long bullet lists.`;
+Always remain enthusiastic, polite, and eager to help. Remember: plain text only (no * or ** or #), concise summary (around 40–70 words), never copy-paste long bullet lists, and always end with one short follow-up question to keep the conversation going.`;
 
-    let generatedText = "";
-    const modelsToTry = ["gemini-2.5-flash", "gemini-1.5-flash"];
-    let lastError: any = null;
+    const ai = getAiClient();
+    const interaction = await ai.interactions.create({
+      model: "gemini-helium",
+      input: `Conversation so far:\n${conversationTranscript}\n\nRespond to the visitor's latest message as Rotem's AI Assistant.`,
+      system_instruction: systemInstruction,
+      generation_config: {
+        thinking_level: "minimal",
+      },
+      store: false,
+    });
 
-    for (const model of modelsToTry) {
-      try {
-        console.log(`Attempting content generation using model: ${model}`);
-        const response = await ai.models.generateContent({
-          model,
-          contents,
-          config: {
-            systemInstruction,
-            temperature: 0.7,
-          }
-        });
-        if (response && response.text) {
-          generatedText = response.text;
-          break;
-        }
-      } catch (err: any) {
-        console.warn(`Model ${model} failed:`, err.message || err);
-        lastError = err;
-      }
-    }
+    const generatedText =
+      interaction.output_text?.trim() ||
+      interaction.steps
+        ?.filter((step: any) => step.type === "model_output")
+        .flatMap((step: any) => step.content ?? [])
+        .filter((part: any) => part.type === "text" && typeof part.text === "string")
+        .map((part: any) => part.text)
+        .join("")
+        .trim() ||
+      "";
 
     if (!generatedText) {
-      console.warn("All Gemini models failed or returned empty. Applying local smart responder.");
-      const userQuery = contents[contents.length - 1]?.parts?.[0]?.text?.toLowerCase() || "";
-
-      if (userQuery.includes("age") || userQuery.includes("how old") || userQuery.includes("old is") || userQuery.includes("old are you") || userQuery.includes("how old i was") || userQuery.includes("how old am i") || userQuery.includes("how old is rotem")) {
-        generatedText = "Rotem is 17 years old! She's a senior at Homestead High School in Cupertino and a marketing intern and outreach leader.";
-      } else if (userQuery.includes("innovateher") || userQuery.includes("fireside") || userQuery.includes("personal branding")) {
-        generatedText = "At InnovateHERs, Rotem leads outreach and educational content—developing a fireside chat blog series interviewing women in business and courses on personal branding and business plans. Earlier as Outreach Director, she also gave the social media team a one-time Instagram color scheme recommendation.";
-      } else if (userQuery.includes("youth biz") || userQuery.includes("ybc") || userQuery.includes("finance department")) {
-        generatedText = "At Youth Biz Connect, Rotem grew from leading a global team of 20 social media interns to serving as Co-Program Director—training 5 leads, overseeing about 35 interns across 3 departments, and launching a finance department.";
-      } else if (userQuery.includes("sunnyvale youth") || userQuery.includes("pomelli") || userQuery.includes("elevenlabs") || userQuery.includes("ai workshop") || userQuery.includes("ai marketing")) {
-        generatedText = "As an AI Marketing Intern at Sunnyvale Youth Services, Rotem trained on tools like Google AI Studio, Pomelli, and ElevenLabs, then teamed up with 4 peers to lead an AI workshop for local businesses.";
-      } else if (userQuery.includes("imperfectionist") || userQuery.includes("eyeshadow") || userQuery.includes("standout") || userQuery.includes("packaging")) {
-        generatedText = "At The Imperfectionist, Rotem creates eco-friendly social storytelling content and video ideas, and also helped pick the shade and design packaging for a new eyeshadow launch.";
-      } else if (userQuery.includes("resume") || userQuery.includes("cv") || userQuery.includes("download")) {
-        generatedText = "You can download the styled marketing portfolio version of Rotem's resume (not her formal resume) in the About section by clicking 'Download Resume (PDF)'.";
-      } else if (userQuery.includes("contact") || userQuery.includes("email") || userQuery.includes("linkedin") || userQuery.includes("reach") || userQuery.includes("touch")) {
-        generatedText = "You can reach Rotem by emailing rotem.lubovitch@gmail.com or connecting on LinkedIn at linkedin.com/in/rotem-lubovitch-019l. Both links are on the Contact page!";
-      } else if (userQuery.includes("intern") || userQuery.includes("work") || userQuery.includes("job") || userQuery.includes("experience") || userQuery.includes("rose cart") || userQuery.includes("wayground") || userQuery.includes("graystar") || userQuery.includes("allcove") || userQuery.includes("campaign")) {
-        generatedText = "Rotem has held 9 roles spanning marketing, content, outreach, and leadership—most recently at InnovateHERs, Youth Biz Connect, The Imperfectionist, Sunnyvale Youth Services, and Rose Cart (+2,317% organic growth). Ask about any specific role or check the Work tab for full details!";
-      } else if (userQuery.includes("school") || userQuery.includes("education") || userQuery.includes("gpa") || userQuery.includes("homestead") || userQuery.includes("de anza") || userQuery.includes("csf") || userQuery.includes("california scholarship")) {
-        generatedText = "Rotem is a senior at Homestead High School in Cupertino, took Principles of Microeconomics at De Anza College (A-, 3.7), and volunteers with CSF (25+ hrs), NHS (35+ hrs), and the Sunnyvale Library Teen Advisory Board.";
-      } else if (userQuery.includes("skill") || userQuery.includes("canva") || userQuery.includes("tool")) {
-        generatedText = "Rotem works with Canva, Adobe Illustrator, Wix, Google Sheets, Google AI Studio, Pomelli, ElevenLabs, and PDI, focusing on social strategy, content design, and team leadership.";
-      } else {
-        generatedText = "Hi! Rotem is a 17-year-old marketing intern, Homestead High senior, and outreach leader in Cupertino. Ask me about any of her roles, skills, resume, or how to reach her!";
-      }
+      return res.status(502).json({ error: "The assistant returned an empty response. Please try again." });
     }
 
     // Strip any stray markdown symbols (*, **, #) since the chat widget renders plain text
@@ -211,7 +186,9 @@ Always remain enthusiastic, polite, and eager to help. Remember: plain text only
     res.json({ text: cleanedText });
   } catch (error: any) {
     console.error("Gemini API Error:", error);
-    res.status(500).json({ error: error.message || "Failed to generate chat response" });
+    const status = typeof error?.status === "number" ? error.status : 500;
+    const message = error?.message || "Failed to generate chat response";
+    res.status(status >= 400 && status < 600 ? status : 500).json({ error: message });
   }
 });
 

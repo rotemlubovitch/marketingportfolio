@@ -9,10 +9,18 @@ import Chatbot from "./components/Chatbot";
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
+  const [selectedWorkTab, setSelectedWorkTab] = useState<string>("rose-cart");
 
   // Handle switching pages and resetting scroll to the top
   const handleNavigate = (sectionId: string) => {
     setActiveSection(sectionId);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  // Handle jumping straight to a specific Work tab from Home cards
+  const handleOpenWorkProject = (tabId: string) => {
+    setSelectedWorkTab(tabId);
+    setActiveSection("work");
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
@@ -34,12 +42,15 @@ export default function App() {
       <main id="main-content" className="flex-grow">
         {/* Page 1: Home (Hero, Stats, Latest Work Preview) */}
         {activeSection === "home" && (
-          <HomeSection onScrollToSection={handleNavigate} />
+          <HomeSection
+            onScrollToSection={handleNavigate}
+            onSelectWorkProject={handleOpenWorkProject}
+          />
         )}
 
         {/* Page 2: Work (Featured, detailed alternating case studies) */}
         {activeSection === "work" && (
-          <WorkSection />
+          <WorkSection initialTab={selectedWorkTab} />
         )}
 
         {/* Page 3: Design Portfolio & Tool Blueprints */}
@@ -70,6 +81,13 @@ export default function App() {
             <p className="font-mono text-[9px] tracking-widest text-brand-sage uppercase mt-1 font-medium">
               Cupertino, CA · 17-Year-Old Marketer
             </p>
+            <a
+              id="footer-email-link"
+              href="mailto:rotem.lubovitch@gmail.com"
+              className="inline-block mt-1.5 font-sans font-normal text-xs text-brand-cream/75 hover:text-brand-coral transition-colors no-underline"
+            >
+              rotem.lubovitch@gmail.com
+            </a>
           </div>
 
           {/* Center: Repeated Navigation Links */}
