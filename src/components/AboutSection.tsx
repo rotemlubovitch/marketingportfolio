@@ -116,7 +116,7 @@ export default function AboutSection() {
                   Each one of these roles taught me something different about what it actually takes to connect with an audience. From tracking voters on PDI to optimizing social conversion funnels, I love decoding consumer behavior under pressure.
                 </p>
                 <p className="italic font-normal text-brand-sage font-serif text-base">
-                  When I'm not designing or strategizing, I'm reading fantasy novels, watching Formula 1 races, doing color guard, or volunteering at Grassroots Ecology. I'm also slowly learning French.
+                  When I'm not designing or strategizing, I'm reading fantasy novels, watching Formula 1 races, or staying active with my school's National Honor Society and California Scholarship Federation. I'm also slowly learning French.
                 </p>
               </div>
 
@@ -214,7 +214,7 @@ export default function AboutSection() {
                   <div className="border-t border-brand-navy/5 pt-4 mt-4">
                     <div className="flex items-center gap-2 mb-4">
                       <span className="font-sans text-sm text-brand-navy/60">Completed Course:</span>
-                      <strong className="font-mono text-sm text-brand-navy bg-brand-sage/10 px-2 py-0.5 rounded font-bold">Grade: A (4.0)</strong>
+                      <strong className="font-mono text-sm text-brand-navy bg-brand-sage/10 px-2 py-0.5 rounded font-bold">Grade: A- (3.7)</strong>
                     </div>
 
                     <h5 className="font-mono text-[10px] tracking-wider text-brand-sage uppercase font-bold mb-2">Advanced Coursework</h5>

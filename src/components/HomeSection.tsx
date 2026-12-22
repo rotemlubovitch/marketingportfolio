@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, TrendingUp, Sparkles, Compass, Target, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, TrendingUp, Sparkles, Megaphone, Palette } from "lucide-react";
 import Counter from "./Counter";
 import AnimatedSection from "./AnimatedSection";
 
@@ -29,13 +29,13 @@ export default function HomeSection({ onScrollToSection }: HomeSectionProps) {
       isExternal: false,
     },
     {
-      id: "wayground",
-      initial: "W",
+      id: "innovatehers",
+      initial: "IH",
       colorClass: "bg-brand-sage text-brand-cream",
-      company: "Wayground",
-      role: "Promotional Intern",
-      tagline: "Brand positioning strategy for a global EdTech startup.",
-      icon: <Compass className="w-5 h-5" />,
+      company: "InnovateHERs",
+      role: "Co-VP of Outreach",
+      tagline: "Fireside chat blog series, personal branding course, and business plan curriculum for girls in business.",
+      icon: <Megaphone className="w-5 h-5" />,
       isExternal: false,
     },
     {

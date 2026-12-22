@@ -102,7 +102,7 @@ export function generateResumePDF() {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(textColor[0], textColor[1], textColor[2]);
-  doc.text("Principles of Microeconomics (A)", marginX, y);
+  doc.text("Principles of Microeconomics (A-)", marginX, y);
   y += 6;
 
   // Homestead High School

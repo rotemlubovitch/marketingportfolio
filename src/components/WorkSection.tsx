@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Flower, Sparkles, Gamepad2, Heart, Award, ArrowUpRight, TrendingUp, Users, Phone, ShieldAlert, Target, X, Maximize2, Star, ChevronLeft, ChevronRight, Image as ImageIcon } from "lucide-react";
+import { Flower, Sparkles, Gamepad2, Heart, Award, ArrowUpRight, TrendingUp, Users, Phone, ShieldAlert, Target, X, Maximize2, Star, ChevronLeft, ChevronRight, Image as ImageIcon, Briefcase, Cpu, Globe, Layers, Presentation, Megaphone, BookOpen } from "lucide-react";
 import AnimatedSection from "./AnimatedSection";
 import roseCartValentinesBouquet from "../assets/images/rose_cart_valentines_bouquet.jpg";
 import roseCartPetalCard from "../assets/images/rose_cart_petal_card.jpg";
@@ -22,18 +22,39 @@ const designImages = [
 
 export default function WorkSection() {
   const [selectedDesign, setSelectedDesign] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<"rose-cart" | "imperfectionist" | "wayground" | "allcove" | "campaign" | "graystar">("imperfectionist");
+  const [activeTab, setActiveTab] = useState<"innovatehers" | "youth-biz-connect" | "sunnyvale-youth-services" | "rose-cart" | "imperfectionist" | "wayground" | "allcove" | "campaign" | "graystar">("innovatehers");
   const [showFloatingBar, setShowFloatingBar] = useState(false);
   const [activeImperfectionistSlide, setActiveImperfectionistSlide] = useState(0);
   const [activeAllcoveSlide, setActiveAllcoveSlide] = useState(0);
 
   const tabs = [
     {
+      id: "innovatehers",
+      label: "InnovateHERs",
+      role: "Co-VP of Outreach",
+      date: "May 2026–Present",
+      icon: Megaphone,
+    },
+    {
+      id: "youth-biz-connect",
+      label: "Youth Biz Connect",
+      role: "Co-Program Director",
+      date: "May 2026–Present",
+      icon: Briefcase,
+    },
+    {
       id: "imperfectionist",
       label: "The Imperfectionist",
-      role: "Social Media Intern",
+      role: "Marketing Intern",
       date: "Feb 2026–Present",
       icon: Sparkles,
+    },
+    {
+      id: "sunnyvale-youth-services",
+      label: "Sunnyvale Youth Services",
+      role: "AI Marketing Intern",
+      date: "May–Jul 2026",
+      icon: Cpu,
     },
     {
       id: "rose-cart",
@@ -111,7 +132,7 @@ export default function WorkSection() {
       {/* STATIC SUB-TABS SELECTOR */}
       <div id="static-work-tabs" className="w-full bg-brand-cream border-b border-brand-navy/5 py-8 px-6 md:px-12">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -158,6 +179,411 @@ export default function WorkSection() {
           </div>
         </div>
       </div>
+
+      {/* CASE STUDY: INNOVATEHERS */}
+      {activeTab === "innovatehers" && (
+        <div id="case-study-innovatehers" className="w-full bg-brand-sage-light/30 border-y border-brand-navy/5 py-24 px-6 md:px-12 animate-fade-in">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            {/* Left Column: Story & Dual Roles */}
+            <div className="lg:col-span-7">
+              <AnimatedSection id="innovatehers-content" className="max-w-3xl">
+                <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
+                  InnovateHERs · May 2026 – Present
+                </span>
+
+                <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
+                  Empowering girls in business through storytelling, personal branding, and education.
+                </h2>
+
+                <div className="space-y-8 text-brand-navy/85 font-sans text-base leading-relaxed">
+                  <div>
+                    <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">The Context</h3>
+                    <p className="font-light">
+                      InnovateHERs is a registered student-run nonprofit empowering girls in business. Across two outreach leadership roles, I have focused on developing editorial content, building career-readiness courses, and guiding the organization's visual identity on Instagram.
+                    </p>
+                  </div>
+
+                  {/* Dual Roles Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    {/* Role 1: Co-Vice President of Outreach */}
+                    <div className="bg-white border border-brand-navy/5 p-6 rounded-2xl relative overflow-hidden shadow-sm">
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-brand-coral/5 rounded-full blur-xl pointer-events-none" />
+                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-coral block mb-2">
+                        Current Role
+                      </span>
+                      <h4 className="font-serif font-bold text-lg text-brand-navy mb-3">
+                        Co-Vice President of Outreach
+                      </h4>
+                      <ul className="space-y-2.5 text-sm font-light">
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-coral font-bold mt-0.5">•</span>
+                          <span>Developing a fireside chat series that interviews women in business and publishes their answers on our blog.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-coral font-bold mt-0.5">•</span>
+                          <span>Creating a personal branding course that guides students in building a resume and LinkedIn with a consistent message.</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* Role 2: Outreach Director */}
+                    <div className="bg-white border border-brand-navy/5 p-6 rounded-2xl relative overflow-hidden shadow-sm">
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-brand-sage/5 rounded-full blur-xl pointer-events-none" />
+                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-sage block mb-2">
+                        Prior Role
+                      </span>
+                      <h4 className="font-serif font-bold text-lg text-brand-navy mb-3">
+                        Outreach Director
+                      </h4>
+                      <ul className="space-y-2.5 text-sm font-light">
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span>Created a business plan course outline to prepare students for the scholarship challenge.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span>Assisted the social media team with a color scheme recommendation for InnovateHER's Instagram as the account grew from 2,500 to 13,500 followers.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedSection>
+            </div>
+
+            {/* Right Column: Outreach Blueprint Card */}
+            <div className="lg:col-span-5 flex justify-center">
+              <AnimatedSection id="innovatehers-visuals" className="w-full max-w-md">
+                <div className="bg-brand-navy text-brand-cream border border-white/5 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
+                  <div className="absolute top-[-20%] right-[-20%] w-48 h-48 bg-brand-coral/15 rounded-full blur-2xl pointer-events-none" />
+
+                  <span className="font-mono text-[9px] tracking-widest text-brand-sage uppercase block mb-5 font-semibold">
+                    Outreach Blueprint &amp; Focus
+                  </span>
+
+                  <div className="space-y-4">
+                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Megaphone className="w-4 h-4 text-brand-coral" />
+                        <h4 className="font-mono text-xs font-bold text-brand-coral uppercase">
+                          01 / Content &amp; Personal Branding
+                        </h4>
+                      </div>
+                      <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
+                          <span>Fireside chat interviews published on the blog</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
+                          <span>Resume &amp; LinkedIn consistency course</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+                      <div className="flex items-center gap-2 mb-2">
+                        <BookOpen className="w-4 h-4 text-brand-sage" />
+                        <h4 className="font-mono text-xs font-bold text-brand-sage uppercase">
+                          02 / Education &amp; Brand Support
+                        </h4>
+                      </div>
+                      <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
+                          <span>Business plan outline for scholarship challenge</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
+                          <span>One-time Instagram color scheme feedback</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 grid grid-cols-2 gap-3 text-center">
+                      <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                        <span className="font-serif text-xl font-bold text-brand-coral">2</span>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Leadership Roles</p>
+                      </div>
+                      <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                        <span className="font-serif text-xl font-bold text-brand-sage">2</span>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Courses Built</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedSection>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* CASE STUDY: YOUTH BIZ CONNECT */}
+      {activeTab === "youth-biz-connect" && (
+        <div id="case-study-youth-biz-connect" className="w-full bg-white border-y border-brand-navy/5 py-24 px-6 md:px-12 animate-fade-in">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            {/* Left Column: Story & Dual Roles */}
+            <div className="lg:col-span-7">
+              <AnimatedSection id="youth-biz-connect-content" className="max-w-3xl">
+                <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
+                  Youth Biz Connect · May 2026 – Present
+                </span>
+
+                <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
+                  Leading global interns and expanding a youth business organization.
+                </h2>
+
+                <div className="space-y-8 text-brand-navy/85 font-sans text-base leading-relaxed">
+                  <div>
+                    <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">The Context</h3>
+                    <p className="font-light">
+                      Youth Biz Connect is a youth organization built to connect teens in the business field. Since joining in May 2026, I stepped into two consecutive leadership roles — growing from selecting and guiding an international social media team to directing programs and launching a brand-new department across the organization.
+                    </p>
+                  </div>
+
+                  {/* Dual Roles Grid */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    {/* Role 1: Co-Program Director */}
+                    <div className="bg-brand-cream/40 border border-brand-navy/5 p-6 rounded-2xl relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-brand-coral/5 rounded-full blur-xl pointer-events-none" />
+                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-coral block mb-2">
+                        Sept. 2026 – Present
+                      </span>
+                      <h4 className="font-serif font-bold text-lg text-brand-navy mb-3">
+                        Co-Program Director
+                      </h4>
+                      <ul className="space-y-2.5 text-sm font-light">
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-coral font-bold mt-0.5">•</span>
+                          <span>Trained 5 intern leads to create tasks and manage a team of about 35 interns across 3 departments.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-coral font-bold mt-0.5">•</span>
+                          <span>Created a finance department to give interns a wider variety of business subjects to work on.</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    {/* Role 2: Social Media Intern Co-Lead */}
+                    <div className="bg-brand-cream/40 border border-brand-navy/5 p-6 rounded-2xl relative overflow-hidden">
+                      <div className="absolute top-0 right-0 w-16 h-16 bg-brand-sage/5 rounded-full blur-xl pointer-events-none" />
+                      <span className="font-mono text-[10px] tracking-widest uppercase font-bold text-brand-sage block mb-2">
+                        May – Sept. 2026
+                      </span>
+                      <h4 className="font-serif font-bold text-lg text-brand-navy mb-3">
+                        Social Media Intern Co-Lead
+                      </h4>
+                      <ul className="space-y-2.5 text-sm font-light">
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span>Selected 20 interns across the globe through a competitive written application process.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <span className="text-brand-sage font-bold mt-0.5">•</span>
+                          <span>Created tasks for interns and guided them through online meetings and ongoing communication.</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 border-t border-brand-navy/5">
+                    <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">Leadership Takeaway</h3>
+                    <p className="font-light italic text-brand-navy/80">
+                      "Good leadership isn't about doing every task yourself — it's about building clear structure, mentoring leads to support their teams, and creating new opportunities so every intern can explore what interests them."
+                    </p>
+                  </div>
+                </div>
+              </AnimatedSection>
+            </div>
+
+            {/* Right Column: Visual Overview Card */}
+            <div className="lg:col-span-5 flex justify-center">
+              <AnimatedSection id="youth-biz-connect-visuals" className="w-full max-w-md">
+                <div className="bg-brand-navy text-brand-cream border border-white/5 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-brand-coral/10 rounded-full blur-2xl pointer-events-none" />
+
+                  <span className="font-mono text-[9px] tracking-widest text-brand-sage uppercase block mb-4 font-semibold">
+                    Program Structure & Growth
+                  </span>
+
+                  <div className="space-y-4">
+                    {/* Block 1: Co-Program Director */}
+                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Layers className="w-4 h-4 text-brand-coral" />
+                        <h4 className="font-mono text-xs font-bold text-brand-coral uppercase">
+                          01 / Program Direction
+                        </h4>
+                      </div>
+                      <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
+                          <span>5 intern leads trained on task delegation</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
+                          <span>Team of ~35 interns across 3 departments</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-coral" />
+                          <span>Launched new Finance Department</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Block 2: Social Media Intern Co-Lead */}
+                    <div className="bg-white/5 border border-white/10 p-4 rounded-xl">
+                      <div className="flex items-center gap-2 mb-2">
+                        <Globe className="w-4 h-4 text-brand-sage" />
+                        <h4 className="font-mono text-xs font-bold text-brand-sage uppercase">
+                          02 / Global Social Media Team
+                        </h4>
+                      </div>
+                      <div className="space-y-2 text-xs font-sans text-brand-cream/80 font-light">
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
+                          <span>Competitive written application review</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
+                          <span>20 international interns selected</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-brand-sage" />
+                          <span>Online meetings & ongoing mentorship</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Metrics Strip */}
+                    <div className="pt-2 grid grid-cols-3 gap-2 text-center">
+                      <div className="bg-white/5 border border-white/10 p-3 rounded-xl">
+                        <span className="font-serif text-xl font-bold text-brand-gold">~35</span>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Interns</p>
+                      </div>
+                      <div className="bg-white/5 border border-white/10 p-3 rounded-xl">
+                        <span className="font-serif text-xl font-bold text-brand-coral">5</span>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Leads Trained</p>
+                      </div>
+                      <div className="bg-white/5 border border-white/10 p-3 rounded-xl">
+                        <span className="font-serif text-xl font-bold text-brand-sage">3</span>
+                        <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Departments</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedSection>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* CASE STUDY: SUNNYVALE YOUTH SERVICES */}
+      {activeTab === "sunnyvale-youth-services" && (
+        <div id="case-study-sunnyvale-youth-services" className="w-full bg-brand-sage-light/30 border-y border-brand-navy/5 py-24 px-6 md:px-12 animate-fade-in">
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            {/* Left Column: AI Toolkit & Workshop Snapshot */}
+            <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+              <AnimatedSection id="sunnyvale-youth-services-visuals" className="w-full max-w-md">
+                <div className="bg-brand-navy text-brand-cream p-8 rounded-3xl relative overflow-hidden shadow-xl border border-white/5">
+                  <div className="absolute top-[-20%] right-[-20%] w-48 h-48 bg-brand-sage/20 rounded-full blur-2xl pointer-events-none" />
+
+                  <div className="flex items-center gap-2 mb-6">
+                    <div className="p-2 bg-brand-sage/20 text-brand-sage rounded-lg">
+                      <Cpu className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-xs tracking-wider uppercase text-brand-sage font-bold">
+                      AI Marketing Toolkit
+                    </span>
+                  </div>
+
+                  <p className="font-sans text-xs text-brand-cream/70 leading-relaxed mb-5">
+                    Hands-on tools learned from two instructors and applied in a community workshop for local businesses:
+                  </p>
+
+                  <div className="space-y-3 mb-6">
+                    <div className="bg-white/5 border border-white/10 px-4 py-3 rounded-xl flex items-center justify-between">
+                      <span className="font-serif font-semibold text-base text-brand-cream">Google AI Studio</span>
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-brand-coral font-bold">AI Tool</span>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 px-4 py-3 rounded-xl flex items-center justify-between">
+                      <span className="font-serif font-semibold text-base text-brand-cream">Pomelli</span>
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-brand-sage font-bold">Marketing</span>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 px-4 py-3 rounded-xl flex items-center justify-between">
+                      <span className="font-serif font-semibold text-base text-brand-cream">ElevenLabs</span>
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-brand-gold font-bold">Audio AI</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 text-center">
+                    <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                      <span className="font-serif text-xl font-bold text-brand-coral">2</span>
+                      <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Instructors</p>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 p-3.5 rounded-xl">
+                      <span className="font-serif text-xl font-bold text-brand-sage">5-Person</span>
+                      <p className="text-[9px] font-mono uppercase tracking-wider text-brand-cream/60 mt-0.5">Workshop Team</p>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedSection>
+            </div>
+
+            {/* Right Column: Case Study Story */}
+            <div className="lg:col-span-7 order-1 lg:order-2">
+              <AnimatedSection id="sunnyvale-youth-services-content" className="max-w-3xl">
+                <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-coral block mb-4">
+                  Sunnyvale Youth Services · AI Marketing Intern · May – Jul 2026
+                </span>
+
+                <h2 className="font-serif font-bold text-3xl md:text-5xl text-brand-navy tracking-tight leading-tight mb-8">
+                  Turning modern AI marketing tools into a workshop for local businesses.
+                </h2>
+
+                <div className="space-y-6 text-brand-navy/90 font-sans text-base leading-relaxed">
+                  <div>
+                    <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">Context</h3>
+                    <p className="font-light">
+                      Sunnyvale Youth Services is a nonprofit organization dedicated to helping teens in the community. Through this internship, I gained hands-on training in emerging AI marketing platforms and brought that knowledge directly back to local businesses.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-serif font-semibold text-xl text-brand-navy mb-2">What I Did</h3>
+                    <ul className="space-y-3 pl-4 list-disc marker:text-brand-coral">
+                      <li>
+                        <strong className="font-medium text-brand-navy">AI Tool Training:</strong> Learned AI marketing tools from two instructors, including Google AI Studio, Pomelli, and ElevenLabs.
+                      </li>
+                      <li>
+                        <strong className="font-medium text-brand-navy">Community Workshop:</strong> Created and presented an AI workshop for local businesses with a 5-person team.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="pt-4 border-t border-brand-navy/5 flex items-start gap-4">
+                    <div className="p-3 bg-white border border-brand-navy/10 text-brand-coral rounded-2xl shrink-0">
+                      <Presentation className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif font-semibold text-xl text-brand-navy mb-1">Key Takeaway</h3>
+                      <p className="font-light">
+                        Teaching a topic to real business owners is the fastest way to master it. Collaborating in a 5-person team taught me how to turn complex AI capabilities into clear, practical steps anyone can use.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </AnimatedSection>
+            </div>
+
+          </div>
+        </div>
+      )}
 
       {/* CASE STUDY 1: ROSE CART FLORIST */}
       {activeTab === "rose-cart" && (
@@ -436,7 +862,7 @@ export default function WorkSection() {
             <AnimatedSection id="imperfectionist-content" className="max-w-3xl">
               {/* Tag Label */}
               <span className="font-mono text-xs tracking-widest uppercase font-bold text-brand-sage block mb-4">
-                Social Media Intern · Feb 2026 – Present
+                Marketing Intern · StandOut Connect Program · Feb 2026 – Present
               </span>
               
               {/* Case Study Heading */}
@@ -448,7 +874,7 @@ export default function WorkSection() {
                 <div>
                   <h3 className="font-serif font-semibold text-xl text-brand-cream mb-2">Context</h3>
                   <p className="font-light">
-                    The Imperfectionist is a cosmetics startup with a sustainability-first mission — their products are designed to be eco-friendly and refillable. My job is to make that story feel compelling and visual on social media, where beauty content is incredibly saturated.
+                    The Imperfectionist is a cosmetics startup (through the StandOut Connect Program) with a sustainability-first mission — their products are designed to be eco-friendly and refillable. My job is to make that story feel compelling and visual on social media, where beauty content is incredibly saturated.
                   </p>
                 </div>
 
@@ -463,6 +889,9 @@ export default function WorkSection() {
                     </li>
                     <li>
                       <strong className="font-medium text-brand-cream">Conversion Optimization:</strong> Each carousel is built to educate and convert — the first slide stops the scroll, the middle slides build trust, and the last slide drives action.
+                    </li>
+                    <li>
+                      <strong className="font-medium text-brand-cream">Product Launch &amp; Packaging:</strong> Assisted with the launch of a new eyeshadow shade by helping choose the final color and designing new packaging.
                     </li>
                   </ul>
                 </div>
