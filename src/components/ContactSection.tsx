@@ -21,6 +21,10 @@ export default function ContactSection() {
       });
   };
 
+  const isMobile =
+    typeof navigator !== "undefined" &&
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
   const subjectText = "Portfolio Inquiry for Rotem Lubovitch";
   const bodyText = "Hi Rotem,\n\nI came across your portfolio and would love to connect!";
   const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent(
@@ -119,13 +123,13 @@ export default function ContactSection() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
                   id="contact-open-gmail-btn"
-                  href={gmailComposeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={isMobile ? mailtoUrl : gmailComposeUrl}
+                  target={isMobile ? undefined : "_blank"}
+                  rel={isMobile ? undefined : "noopener noreferrer"}
                   className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-coral hover:bg-brand-coral-hover text-brand-cream font-sans font-semibold text-sm rounded-xl transition-colors shadow-lg shadow-brand-coral/15"
                 >
-                  <span>Open in Gmail</span>
-                  <ExternalLink className="w-4 h-4" />
+                  <span>{isMobile ? "Write Email" : "Open in Gmail"}</span>
+                  {isMobile ? <Mail className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
                 </a>
                 <button
                   id="contact-copy-email-btn"
@@ -149,10 +153,12 @@ export default function ContactSection() {
 
               <a
                 id="contact-mailto-link"
-                href={mailtoUrl}
+                href={isMobile ? gmailComposeUrl : mailtoUrl}
+                target={isMobile ? "_blank" : undefined}
+                rel={isMobile ? "noopener noreferrer" : undefined}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-mono text-brand-cream/55 hover:text-brand-cream transition-colors self-start"
               >
-                <span>Or open your default mail app</span>
+                <span>{isMobile ? "Or open Gmail in browser" : "Or open your default mail app"}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>

@@ -5,7 +5,6 @@ import WorkSection from "./components/WorkSection";
 import DesignSection from "./components/DesignSection";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
-import Chatbot from "./components/Chatbot";
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
@@ -116,9 +115,6 @@ export default function App() {
 
         </div>
       </footer>
-
-      {/* 4. AI PORTFOLIO ASSISTANT CHATBOT */}
-      <Chatbot />
 
     </div>
   );
