@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import HomeSection from "./components/HomeSection";
 import WorkSection from "./components/WorkSection";
@@ -115,6 +116,9 @@ export default function App() {
 
         </div>
       </footer>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
 
     </div>
   );
